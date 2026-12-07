@@ -1,3 +1,4 @@
+import { reactive } from 'vue';
 import type { Router } from 'vue-router';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import type { VueWrapper } from '@vue/test-utils';
@@ -59,7 +60,7 @@ describe('UserEventsTable.vue', () => {
         }
 
         testee = mount(UserEventsTable, {
-            props: { user, events },
+            props: { user: reactive(user), events: reactive(events) },
         });
 
         await usePositions().loading;
