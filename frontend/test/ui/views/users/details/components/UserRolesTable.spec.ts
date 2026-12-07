@@ -1,3 +1,4 @@
+import { reactive } from 'vue';
 import type { Router } from 'vue-router';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import type { VueWrapper } from '@vue/test-utils';
@@ -21,7 +22,7 @@ describe('UserRolesTable.vue', () => {
     beforeEach(async () => {
         user = mockUserDetails(mockUserCaptain());
         testee = mount(UserRolesTable, {
-            props: { modelValue: user },
+            props: { modelValue: reactive(user) },
             global: { plugins: [router] },
         });
     });

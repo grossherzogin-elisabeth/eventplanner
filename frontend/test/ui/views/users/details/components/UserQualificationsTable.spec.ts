@@ -1,3 +1,4 @@
+import { reactive } from 'vue';
 import type { Router } from 'vue-router';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import type { VueWrapper } from '@vue/test-utils';
@@ -30,7 +31,7 @@ describe('UserQualificationsTable.vue', () => {
         await qualifications.loading;
         await positions.loading;
         testee = mount(UserQualificationsTable, {
-            props: { modelValue: user },
+            props: { modelValue: reactive(user) },
             global: { plugins: [router] },
         });
     });
