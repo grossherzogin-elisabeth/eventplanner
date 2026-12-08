@@ -18,6 +18,7 @@ ext {
     springBootVersion = "4.2.0"
     hibernateVersion = "6.6.13.Final"
     apachePoiVersion = "6.0.0"
+    flywayVersion = "13.13.0"
 }
 
 repositories {
@@ -42,7 +43,7 @@ dependencies {
     implementation "org.xerial:sqlite-jdbc:3.54.1.0"
     implementation "org.hibernate.orm:hibernate-community-dialects:7.4.17.Final"
     implementation "org.postgresql:postgresql:42.7.15"
-    implementation "org.flywaydb:flyway-database-postgresql:13.13.0"
+    implementation "org.flywaydb:flyway-database-postgresql:${flywayVersion}"
 
     // excel
     implementation "org.apache.poi:poi:${apachePoiVersion}"
@@ -70,6 +71,13 @@ dependencies {
 
     // util
     implementation "org.apache.commons:commons-lang3:3.22.0"
+}
+
+dependencyManagement {
+    dependencies {
+        // Boot 4.2 manages flyway-core 12.x, which breaks the 13.x flyway-database-postgresql module
+        dependency "org.flywaydb:flyway-core:${flywayVersion}"
+    }
 }
 
 test {
