@@ -40,8 +40,8 @@ dependencies {
     implementation "com.fasterxml.jackson.datatype:jackson-datatype-jsr310"
 
     // database
-    implementation "org.xerial:sqlite-jdbc:3.54.1.0"
-    implementation "org.hibernate.orm:hibernate-community-dialects:7.4.17.Final"
+    implementation "org.xerial:sqlite-jdbc:3.55.0.0"
+    implementation "org.hibernate.orm:hibernate-community-dialects:7.4.18.Final"
     implementation "org.postgresql:postgresql:42.7.15"
     implementation "org.flywaydb:flyway-database-postgresql:${flywayVersion}"
 
