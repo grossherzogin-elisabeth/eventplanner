@@ -17,8 +17,8 @@ java {
 ext {
     springBootVersion = "4.2.0"
     hibernateVersion = "6.6.13.Final"
-    apachePoiVersion = "6.0.0"
-    flywayVersion = "13.13.0"
+    apachePoiVersion = "6.0.1"
+    flywayVersion = "13.15.0"
 }
 
 repositories {
